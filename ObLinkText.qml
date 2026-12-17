@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Rich text whose words are links (`<a href="w:...">`, produced by the
 // backend).  Left click on a word starts a new search with it, right click
@@ -21,7 +22,7 @@ Text {
 
   textFormat: Text.RichText
   wrapMode: Text.Wrap
-  color: Color.menu.text
+  color: Commons.Color.menu.text
   linkColor: linkTint
   font.family: Style.font.family
   font.pixelSize: Style.font.body

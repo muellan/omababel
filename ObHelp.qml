@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Help panel: every keyboard shortcut of the panel, grouped by topic, with a
@@ -8,8 +9,8 @@ import qs.Ui
 Item {
   id: root
 
-  property color foreground: Color.menu.text
-  property color accent: Color.accent
+  property color foreground: Commons.Color.menu.text
+  property color accent: Commons.Color.accent
   readonly property color muted: Qt.darker(foreground, 1.45)
   property string fontFamily: Style.font.family
   property string documentationUrl: "https://github.com/muellan/omababel/blob/main/README.md"

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Tooltip styled exactly like the one qs.Ui.Button renders, for items that
@@ -8,11 +9,11 @@ import qs.Ui
 ToolTip {
   id: root
 
-  property color tooltipBackground: Color.tooltip.background
-  property color tooltipForeground: Color.tooltip.text
-  property color tooltipBorder: Color.tooltip.border
+  property color tooltipBackground: Commons.Color.tooltip.background
+  property color tooltipForeground: Commons.Color.tooltip.text
+  property color tooltipBorder: Commons.Color.tooltip.border
   property string fontFamily: Style.font.family
-  readonly property var borderSpec: Border.localOrSurfaceSpec("tooltip", "border", tooltipBorder, Color.tooltip.border, Math.max(1, Style.normalBorderWidth))
+  readonly property var borderSpec: Border.localOrSurfaceSpec("tooltip", "border", tooltipBorder, Commons.Color.tooltip.border, Math.max(1, Style.normalBorderWidth))
 
   delay: 400
   padding: 0

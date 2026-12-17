@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Preferences: the editable source list (add / edit / delete / enable) and
@@ -22,8 +23,8 @@ Item {
   property bool editingNew: false
   property string message: ""
   property bool messageError: false
-  property color foreground: Color.menu.text
-  property color accent: Color.accent
+  property color foreground: Commons.Color.menu.text
+  property color accent: Commons.Color.accent
   readonly property color muted: Qt.darker(foreground, 1.45)
   property string fontFamily: Style.font.family
 
@@ -454,8 +455,8 @@ Item {
       width: parent.width
       implicitHeight: msgText.implicitHeight + Style.spacing.sm * 2
       radius: Style.cornerRadius
-      color: Util.alpha(root.messageError ? Color.urgent : root.accent, 0.10)
-      borderSpec: Border.flat(Util.alpha(root.messageError ? Color.urgent : root.accent, 0.45),
+      color: Util.alpha(root.messageError ? Commons.Color.urgent : root.accent, 0.10)
+      borderSpec: Border.flat(Util.alpha(root.messageError ? Commons.Color.urgent : root.accent, 0.45),
                               Math.max(1, Style.normalBorderWidth))
 
       Text {
@@ -467,7 +468,7 @@ Item {
         textFormat: Text.PlainText
         wrapMode: Text.WordWrap
         text: root.message
-        color: root.messageError ? Color.urgent : root.foreground
+        color: root.messageError ? Commons.Color.urgent : root.foreground
         font.family: root.fontFamily
         font.pixelSize: Style.font.bodySmall
       }
@@ -1141,7 +1142,7 @@ Item {
               ? "Stored in the login keyring (" + root.keyring.backend + "), never in a file."
               : "No keyring found on this system: install libsecret (secret-tool) and run gnome-keyring, "
                 + "or point the source at an environment variable or a command below."
-            color: root.keyring && root.keyring.available ? root.muted : Color.urgent
+            color: root.keyring && root.keyring.available ? root.muted : Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
           }
@@ -1152,7 +1153,7 @@ Item {
             wrapMode: Text.WordWrap
             text: "This key is still stored in plain text in sources.json because it could not be moved "
                 + "to a keyring. Set it again once a keyring is running."
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
           }
@@ -1373,7 +1374,7 @@ Item {
               Text {
                 textFormat: Text.PlainText
                 text: root.installer ? root.installer.message : ""
-                color: root.installer && root.installer.phase === "error" ? Color.urgent : root.muted
+                color: root.installer && root.installer.phase === "error" ? Commons.Color.urgent : root.muted
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.bodySmall
                 anchors.baseline: installTitle.baseline
@@ -1439,7 +1440,7 @@ Item {
                 anchors.left: parent.left
                 width: notInstalledText.implicitWidth + Style.spacing.md
                 height: notInstalledText.implicitHeight
-                color: Color.menu.background
+                color: Commons.Color.menu.background
                 Text {
                   id: notInstalledText
                   anchors.centerIn: parent

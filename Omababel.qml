@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // omababel – dictionary, thesaurus and translation panel for Omarchy.
@@ -76,9 +77,9 @@ Item {
   readonly property alias busyIndicator: busySpinner
 
   // --- look
-  readonly property color background: Color.menu.background
-  readonly property color foreground: Color.menu.text
-  readonly property color accent: Color.accent
+  readonly property color background: Commons.Color.menu.background
+  readonly property color foreground: Commons.Color.menu.text
+  readonly property color accent: Commons.Color.accent
   readonly property color muted: Qt.darker(foreground, 1.45)
   readonly property string fontFamily: Style.font.family
   readonly property int cardWidth: Math.min(Style.space(980), panel.width - Style.gapsOut * 2)
@@ -614,7 +615,7 @@ Item {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     exclusionMode: ExclusionMode.Ignore
 
-    Rectangle { anchors.fill: parent; color: Color.menu.scrim }
+    Rectangle { anchors.fill: parent; color: Commons.Color.menu.scrim }
     MouseArea { anchors.fill: parent; onClicked: root.dismiss() }
 
     Shortcut { sequence: "Ctrl+1"; context: Qt.WindowShortcut; enabled: root.searchActive; onActivated: root.panelAction(Qt.Key_1, false) }
@@ -648,7 +649,7 @@ Item {
       anchors.centerIn: parent
       radius: Style.cornerRadius
       color: root.background
-      borderSpec: Border.surfaceSpec("menu", "border", Color.menu.border, Math.max(1, Style.space(2)))
+      borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
       padding: Style.spacing.panelPadding
 
       MouseArea { anchors.fill: parent; onClicked: {} }
@@ -941,7 +942,7 @@ Item {
             width: searchRow.width
             property var rows: []
             property int currentIndex: -1
-            readonly property var popupBorderSpec: Border.localOrSurfaceSpec("popups", "border", Color.popups.border, Color.popups.border, Style.normalBorderWidth)
+            readonly property var popupBorderSpec: Border.localOrSurfaceSpec("popups", "border", Commons.Color.popups.border, Commons.Color.popups.border, Style.normalBorderWidth)
             implicitHeight: Math.min(Style.spacing.popupRowHeight * 12, Math.max(Style.spacing.popupRowHeight, historyList.contentHeight) + footer.height) + topPadding + bottomPadding
             padding: Style.spacing.hairline
             leftPadding: Border.left(popupBorderSpec) + Style.spacing.hairline
@@ -953,7 +954,7 @@ Item {
             modal: false
 
             background: BorderSurface {
-              color: Color.popups.background
+              color: Commons.Color.popups.background
               borderSpec: historyPopup.popupBorderSpec
               radius: Style.cornerRadius
             }
@@ -1220,7 +1221,7 @@ Item {
             anchors.rightMargin: Style.spacing.md
             textFormat: Text.PlainText
             text: root.status
-            color: root.statusError ? Color.urgent : root.muted
+            color: root.statusError ? Commons.Color.urgent : root.muted
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
             elide: Text.ElideRight

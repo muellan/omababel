@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Renders one search result (lookup / thesaurus / translate).
@@ -13,11 +14,11 @@ Item {
   property var result: null
   property string mode: "lookup"
   property bool searching: false
-  property color foreground: Color.menu.text
-  property color accent: Color.accent
+  property color foreground: Commons.Color.menu.text
+  property color accent: Commons.Color.accent
   readonly property color muted: Qt.darker(foreground, 1.45)
-  readonly property color okColor: Color.accent
-  readonly property color errorColor: Color.urgent
+  readonly property color okColor: Commons.Color.accent
+  readonly property color errorColor: Commons.Color.urgent
   property string fontFamily: Style.font.family
 
   // thesaurus word order inside groups: "alpha" (default) or "length"

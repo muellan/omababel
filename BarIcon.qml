@@ -21,8 +21,12 @@ BarWidget {
       root.bar.run("omarchy-shell shell toggle " + id + " '{}'")
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // Fill the bar's cross axis and let the icon slot set the length along it:
+  // the slot is as wide as the bar on a vertical (left/right) bar and as tall
+  // as it on a horizontal one. The icon never grows, so fixedEdge needs no
+  // special handling.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   BarIconButton {
     id: button

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // A chip that is either engaged or not, painted like the panel's mode
@@ -18,8 +19,8 @@ BorderSurface {
   property string iconText: ""
   property string tooltipText: ""
   property bool checked: false
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property string fontFamily: Style.font.family
   property real fontSize: Style.font.body
 
