@@ -2,3 +2,6 @@ module Quickshell
 singleton Quickshell 1.0 QuickshellSingleton.qml
 PanelWindow 1.0 PanelWindow.qml
 ShellRoot 1.0 ShellRoot.qml
+Singleton 1.0 Singleton.qml
+Variants 1.0 Variants.qml
+PopupWindow 1.0 PopupWindow.qml

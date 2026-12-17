@@ -6,6 +6,8 @@ QtObject {
   property bool printErrors: true
   property bool blockLoading: false
   property bool preload: true
+  property bool blockAllReads: false
+  property bool atomicWrites: true
   property bool loaded: false
   signal loaded()
   signal loadFailed()
